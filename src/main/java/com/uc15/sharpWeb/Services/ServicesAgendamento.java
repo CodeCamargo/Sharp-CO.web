@@ -48,11 +48,13 @@ public class ServicesAgendamento {
     public void deletaAgendamentosPassados(){
         List<AgendamentoEntity> list = repoAgenda.findAll();
         LocalDate hoje = LocalDate.now();
-        list.forEach(agendamento-> { 
-            if(agendamento.getData().isBefore(hoje)){
-                deleta(agendamento.getId());
-            }
-        });
+        if(list != null && !list.isEmpty()){
+            list.forEach(agendamento-> { 
+                if(agendamento.getData().isBefore(hoje)){
+                    deleta(agendamento.getId());
+                }
+            });
+        }
     }
     public AgendamentoEntity localizaId(Integer id){
         return repoAgenda.findById(id).orElseThrow(()-> new ResponseStatusException(
@@ -284,6 +286,7 @@ public class ServicesAgendamento {
     }
     
     public List<AgendamentoEntity> dadosAgenda(){
+        deletaAgendamentosPassados();
         List<AgendamentoEntity> lista = repoAgenda.findAll();
         lista.forEach(agendamento->{
             ProfissionaisEntity profissional = new ProfissionaisEntity();profissional.setId(agendamento.getProfissional().getId());

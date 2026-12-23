@@ -175,18 +175,18 @@ public class ControllerRest {
                 agendaServ.deleta(id);
                 break;
             case "profissional":
-                profServ.deleta(id);
                 agendaServ.deletaPorProfissional(id);
+                profServ.deleta(id);
                 usuarioServ.deletaIdTipo(UsuarioEntity.TipoUsuario.PROFISSIONAL, id);
                 break;
             case "cliente":
-                clienteServ.deleta(id);
                 agendaServ.deletaPorCliente(id);
+                clienteServ.deleta(id);
                 usuarioServ.deletaIdTipo(UsuarioEntity.TipoUsuario.CLIENTE, id);
                 break;
             case "servico":
-                servicosServ.deleta(id);
                 agendaServ.deletaPorServico(id);
+                servicosServ.deleta(id);
                 break;
         }
         return ResponseEntity.ok().build();
