@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SharpWeb</title>
+    <!--style e import-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    
+    <script src="https://code.jquery.com/jquery-4.1.0.js"
+        integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/profissionais.css">
+</head>
+<header width="100%">
+    <div id="left">
+        <img src="imagens/sharp-co-barbershop-branca.svg" alt="Sharp & Co." id="logo">
+    </div>
+    <div id="espaco"></div>
+    <div id="right">
+        <a href="#hAgendamentosHoje">Agendamentos de hoje</a>
+        <a href="#hFiltro">Agendamentos filtro</a>
+        <a href="#hhTodosAgendamentos">Todos Agendamentos</a>
+        <img src="imagens/icons/icons8-usuário-homem-com-círculo-50.png" alt="perfil" id="prfl">
+    </div>
+</header>
+<main>
+    <div class="container">
+        <div class="row">
+            <h3>Dashboard de hoje</h3><span style="display: none;" id="login"></span>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Agendados</h5>
+                <h3 class="card-title" id="numAgendados">0</h3>
+                </div>
+            </div>
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Cancelados</h5>
+                <h3 class="card-title" id="numCancelados">0</h3>
+                </div>
+            </div>
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Concluidos</h5>
+                <h3 class="card-title" id="numConcluidos">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row" id="hAgendamentosHoje"><h3>Agendamentos de hoje</h3></div>
+        <div class="row table-responsive-md">
+            <table class="table table-striped hoje">
+                <thead>
+                    <th scope="col">cliente</th>
+                    <th scope="col">horário</th>
+                    <th scope="col">serviço</th>
+                    <th scope="col">status</th>
+                    <th scope="col">ações</th>
+                </thead>
+                <tbody id="bAgendamentoHoje">
+                    
+                </tbody>
+            </table>
+        </div>
+        <div class="row" id="hFiltro">
+            <label for="data" class="h3">Agendamentos de </label> 
+            <input type="text" placeholder="xx/xx/xxxx" maxlength="10" name="data" id="data">
+        </div>
+        <div class="row table-responsive-md">
+            <table class="table table-striped todos">
+                <thead>
+                    <th scope="col">cliente</th>
+                    <th scope="col">data</th>
+                    <th scope="col">horário</th>
+                    <th scope="col">serviço</th>
+                    <th scope="col">status</th>
+                    <th scope="col">ações</th>
+                </thead>
+                <tbody id="bTodosAgendamentos">
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer>
+    <div id="footerLogo">
+        <img src="imagens/sharp-co-barbershop-branca.svg" alt="logo">
+    </div>
+    <div id="localidade">
+        <img src="imagens/mapa.png" alt="Localidade">
+    </div>
+    <div id="footerContatos">
+        <h4>Contatos:</h4>
+        <div>
+        <p>(99) 99999-9999</p>
+        <p>sharp@barber.com</p>
+        </div>
+        <div>
+        <img src="imagens/icons/icons8-whatsapp-50.png" alt="wpp">
+        <img src="imagens/icons/twitterx.png" alt="twitter">
+        <img src="imagens/icons/facebook.png" alt="face">
+        <img src="imagens/icons/instagram.png" alt="insta">
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="JavaScript/profissionalScript.js"></script>
+
+</html>

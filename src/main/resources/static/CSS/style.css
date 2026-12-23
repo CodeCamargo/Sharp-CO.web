@@ -1,0 +1,256 @@
+*{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+}
+main{
+    background-color: #5f605d;
+}
+header{
+    background-color: #21201f;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: sticky;
+    width: 100%;
+    top: 0;
+    z-index: 2;
+    & #left{
+        width: 15%;
+        align-content: center;
+    }
+    & #logo{
+        width: 100%;
+        padding-left: 5%;
+    }
+   
+    & #right{
+        box-sizing: border-box;
+        width: max-content;
+        align-content: center;
+        display: flex;
+        flex-direction: row;
+        padding: 8px;
+        gap: 8px;
+        & a{
+            text-decoration: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.8rem;
+            color: white;
+            margin: 0;
+            padding: 0;
+            align-self: center;
+        }
+        & img{
+            box-sizing: border-box;
+            width: 30px;
+            height:30px;
+            align-self: center;
+        }
+        & button{
+            width: 60px;
+            padding: 0.25rem;
+        }
+    }
+}
+#imgHome{
+    padding: 3% 3% 0% 1%;
+}
+#home{
+    align-content: center;
+    text-align: center;
+}
+#servicos{
+    gap: 3%;
+    & img{
+        width: 100%;
+        border-radius: 25px;
+    }
+    & .col-md{
+        position: relative;
+        padding: 0.5rem;
+    }
+    & h5 {
+        padding-top: 0.5rem;
+        position: relative;
+        
+    }
+    & p {
+        position: relative;
+    }
+    & .valor{
+        position: absolute;
+        bottom: 0.25rem;
+        right: 1rem;
+        margin: 0;
+        padding: 0;
+    }
+
+}
+
+#divCarrossel{
+    margin-left: 15%;
+    & .carousel-caption{
+        & .p-1{
+            background-color: #ef6817;
+            border-radius: 25px;
+        }
+    }
+    & .carousel-indicators{
+        & button{
+            background-color: #ef6817;
+        }
+    }
+    
+}
+
+#carrossel{
+    width: 80%;
+}
+
+#agendaDados{
+    margin: 1rem 0 0.5rem 0;
+}
+.divisoria{
+    width: 100%;
+    height: 5px;
+    background-color: black;
+    margin: 1rem 0 0.5rem 0;
+}
+
+#agendar{
+    height: max-content;
+    padding-bottom: 1rem;
+    & .col{
+        display: flex;
+        flex-direction: column;
+        gap: 5%;
+    }
+    & input{
+        background-color: #21201f;
+        border: none;
+    }
+    & select{
+        background-color: #21201f;
+        border: none;
+    }
+}
+
+footer{
+    background-color: #21201f;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 13%;
+    width: 100%;
+    padding: 1.5rem 1rem;
+    & #footerLogo{
+        width: 25%;
+        & img{
+            width: 100%;
+        }
+    }
+    & #localidade{
+        width: 25%;
+        margin-right: 10%;
+        & img{
+            width: 100%;
+            border-radius: 25px;
+        }
+    }
+    & #contatos{
+        text-align: center;
+    }
+    & #footerContatos{
+        color: white;
+        & p{
+            font-weight:lighter;
+        }
+        & img{
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+}
+.carousel-control-prev{
+    filter: invert(18%) sepia(95%) saturate(6000%) hue-rotate(350deg);
+}
+.carousel-control-next{
+    filter: invert(18%) sepia(95%) saturate(6000%) hue-rotate(350deg);
+}
+
+
+@media (max-width: 1400px){
+    footer{
+        & #localidade{
+            margin-right: 0;
+            margin-top: 1rem;
+        }
+    }
+    
+}
+
+@media (max-width: 750px) {
+    header{ 
+        & #right{
+            & a{
+                font-size: 0.6rem;
+            }
+            & #prfl{
+                width: 30px;
+                height: 30px;
+            }
+            & .btn{
+                width: 40px;
+                --bs-btn-font-size: 0.6rem;
+                --bs-btn-padding-x: 0.25rem
+            }
+        }
+        & #left{
+            width: 25%;
+        }
+    }
+    #divCarrossel{
+        margin: 0;
+    }
+    #carrossel{
+        width: 100%;
+    }  
+    footer{
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        gap: 1rem;
+        & #footerLogo{
+            width: 80%;
+            margin-right: 20%;
+        }
+        & #localidade{
+            align-items: center;
+            width: 100%;
+            margin-right: 0;
+            & img{
+                width: 60%;
+                margin: 0 20%;
+            }
+        }
+        & #footerContatos{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            & div{
+                display: flex;
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+    }
+}
+@media (max-width: 1000px){
+    #carrossel{
+            & p{
+                font-size: small;
+            }
+        }
+}

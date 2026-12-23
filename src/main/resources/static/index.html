@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>SharpWeb</title>
+        <!--style e import-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="utf-8">
+        <script src="https://code.jquery.com/jquery-4.1.0.js" integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4=" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+              integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="CSS/style.css">
+    </head>
+    <header width="100%">
+        <div id="left">
+            <img src="imagens/sharp-co-barbershop-branca.svg" alt="Sharp & Co." id="logo">
+        </div>
+        <div id="espaco"></div>
+        <div id="right">
+            <a href="#inicio">Inicio</a>
+            <a href="#divServicos">Serviços</a>
+            <a href="#divProfissionais">Profissionais</a>
+            <a href="#divAgenda">Agendar</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="logar">Logar</button>
+            <img src="imagens/icons/icons8-usuário-homem-com-círculo-50.png" alt="perfil" id="prfl">
+        </div>
+    </header>
+    <main>
+        <div class="container" id="inicio">
+            <div class="row">
+                <div class="col-md-6" id="imgHome">
+                    <img src="imagens/home.png" width="100%">
+                </div>
+                <div class="col-md-6" id="home">
+                    <h3>
+                        Mais que estética, um investimento na sua autoconfiança
+                    </h3>
+                    <p>
+                        agende seu horário e cuide do seu visual com um de nossos barbeiros qualificados
+                    </p>
+                    <button type="button" class="btn btn-secondary btn-sm">
+                        Agendar
+                    </button>
+                </div>
+            </div>
+            <div class="row divisoria" id="divServicos">
+                <!--divisoria-->
+            </div>
+            <div class="row">
+                <h4>Nossos Serviços</h4>
+            </div>
+            <div class="row" id="servicos">
+                <div class="col-md">
+                    <img src="imagens/corte 4x3.png" alt="">
+                    <h5>Corte</h5>
+                    <p>Execução perfeita e finalização exclusiva</p>
+                    <p class="valor">R$55,00</p>
+                </div>
+                <div class="col-md">
+                    <img src="imagens/barba 3x2.png" alt="">
+                    <h5>Barba</h5>
+                    <p>Tradicional com navalha e relaxamento</p>
+                    <p class="valor">R$35,00</p>
+                </div>
+                <div class="col-md">
+                    <img src="imagens/sombrancelha 3x2.png" alt="">
+                    <h5>Sombrancelha</h5>
+                    <p>Limpeza para um olhar mais marcante e limpo</p>
+                    <p class="valor">R$25,00</p>
+                </div>
+                <div class="col-md">
+                    <img src="imagens/combo 4x3.png" alt="">
+                    <h5>Combo</h5>
+                    <p>Sua melhor versão em uma única sessão</p>
+                    <p class="valor">R$100,00</p>
+                </div>
+            </div>
+            <div class="row divisoria" id="divProfissionais">
+                <!--divisoria-->
+            </div>
+            <div class="row" id="profissional">
+                <h4>Profissionais</h4>
+            </div>
+            <div class="row" id="divCarrossel">
+                <div class="carousel carousel-dark slide" id="carrossel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carrossel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carrossel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carrossel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="imagens/barbeiros/Santana.png" class="d-block w-100" alt="Santana">
+                            <div class="carousel-caption " >
+                                <div class="p-1">
+                                    <h5 >Santana</h5>
+                                    <p class="d-none d-md-block">Especialista em desenho e modelagem de barba, pezinho e acabamentos detalhados. Seu foco é
+                                        proporcionar um visual alinhado, com precisão e cuidado em cada detalhe.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="imagens/barbeiros/chapeu.png" class="d-block w-100" alt="Thiago">
+                            <div class="carousel-caption " >
+                                <div class="p-1">
+                                    <h5 >Thiago</h5>
+                                    <p class="d-none d-md-block">Especialista em cortes tradicionais, sociais e estilos personalizados. Combina técnica e
+                                        experiência para entregar cortes elegantes e adequados ao perfil de cada cliente.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="imagens/barbeiros/Leo.png" class="d-block w-100" alt="Leo">
+                            <div class="carousel-caption " >
+                                <div class="p-1">
+                                    <h5 >Leo</h5>
+                                    <p class="d-none d-md-block">Especialista em cortes modernos, degradês e tendências atuais. Busca sempre valorizar o
+                                        estilo e a personalidade de cada cliente, garantindo um acabamento impecável.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carrossel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carrossel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+            </div>
+            <div class="row divisoria" id="divAgenda">
+                <!--divisoria-->
+            </div>
+            <div class="row" id="agendaDados">
+                <h4>Agende seu Horário</h4>
+            </div>
+            <div class="row" id="agendar">
+                <form class="row" id="formCadastro">
+                    <div class="col-md-2"></div>
+                    <div class="col">
+                        <input type="text" name="nome" id="nome" placeholder="nome">
+                        <input type="email" name="email" id="email" placeholder="email">
+                        <input type="text" name="telefone" id="tel" placeholder="(99) 99999-9999">
+                    </div>
+                    <div class="col">
+                        <select name="profissionais" id="prof" aria-placeholder="profissional">
+                            <option value="0">Sem Preferência</option>
+                        </select>
+                        <select name="servicos" id="serv">
+                            <option value="0">Combo</option>
+                            <option value="1">Corte</option>
+                            <option value="2">Barba</option>
+                            <option value="3">Sombrancelha</option>
+                        </select>
+                        <button type="submit" class="btn btn-secondary btn-sm">Agendar</button>
+                    </div>
+                    <div class="col-md-2"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <div id="footerLogo">
+            <img src="imagens/sharp-co-barbershop-branca.svg" alt="logo">
+        </div>
+        <div id="localidade">
+            <img src="imagens/mapa.png" alt="Localidade">
+        </div>
+        <div id="footerContatos">
+            <h4>Contatos:</h4>
+            <div>
+                <p>(99) 99999-9999</p>
+                <p>sharp@barber.com</p>
+            </div>
+            <div>
+                <img src="imagens/icons/icons8-whatsapp-50.png" alt="wpp">
+                <img src="imagens/icons/twitterx.png" alt="twitter">
+                <img src="imagens/icons/facebook.png" alt="face">
+                <img src="imagens/icons/instagram.png" alt="insta">
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+    <script src="JavaScript/homeScript.js"></script>
+</html>

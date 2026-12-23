@@ -1,0 +1,48 @@
+.dia{
+    cursor: pointer;
+    background-color: #ff9253ec;
+    border: 2px solid #ffa977ec;
+    border-radius: 8px;
+    padding: 12px 4px;
+    text-align: center;
+    transition: 0.2s;
+}
+.dia:hover {
+    border-color: #c06e3eec;
+}
+.selecionado {
+    background-color: #b4673bec;
+    color: white;
+    border-color: #b4673bec;
+}
+.dia.indisponivel {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: #b4673b83;
+}
+.dia.fimSemana {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background-color: #b4673b83;
+}
+main{
+    height: 41rem;
+}
+*{
+    box-sizing: border-box;
+}
+#horario{
+    display: flex;
+    flex-direction: row;
+}
+.oculto{
+    display: none;
+}
+form{
+    select{
+        color: black;
+        & option{
+            color: black;
+        }
+    }
+}

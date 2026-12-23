@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SharpWeb</title>
+    <!--style e import-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <script src="https://code.jquery.com/jquery-4.1.0.js"
+        integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/gestao.css">
+</head>
+<header width="100%">
+    <div id="left">
+        <img src="imagens/sharp-co-barbershop-branca.svg" alt="Sharp & Co." id="logo">
+    </div>
+    <div id="espaco"></div>
+    <div id="right">
+        <a href="#hAgendamentos">Agendamentos</a>
+        <a href="#hProfissionais">Profissionais</a>
+        <a href="#hClientes">Clientes</a>
+        <a href="#hServicos">Serviços</a>
+        <img src="imagens/icons/icons8-usuário-homem-com-círculo-50.png" alt="perfil" id="prfl">
+    </div>
+</header>
+<main>
+    <div class="container">
+        <div class="row">
+            <h3>Dashboard de hoje</h3>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Agendamentos</h5>
+                <h3 class="card-title" id="numAgendamentos">0</h3>
+                </div>
+            </div>
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Profissionais</h5>
+                <h3 class="card-title" id="numProfissionais">0</h3>
+                </div>
+            </div>
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <h3 class="card-title" id="numClientes">0</h3>
+                </div>
+            </div>
+            <div class="col-md card text-center m-3" style="width: 18rem;">
+                <div class="card-body">
+                <h5 class="card-title">Serviços</h5>
+                <h3 class="card-title" id="numServicos">0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row hTable" id="hAgendamentos">
+            <div class="col-1"></div>
+            <div class="col">
+            <h3>Agendamentos</h3>
+            </div>
+            <div class="col-2" >
+            <button type="button" class="btn btn-secondary" id="adicionarAgendamento">Adicionar</button>
+            </div>
+            <div class="col-1"></div>
+        </div>
+        <div class="row table-responsive-md mb-3">
+            <table class="table table-striped ">
+                <thead>
+                    <th scope="col">profissional</th>
+                    <th scope="col">cliente</th>
+                    <th scope="col">data</th>
+                    <th scope="col">horário</th>
+                    <th scope="col">serviço</th>
+                    <th scope="col">status</th>
+                    <th scope="col">ações</th>
+                </thead>
+                <tbody id="bAgendamentos">
+                    
+                </tbody>
+            </table>
+        </div>
+        <form class="row mb-3 oculto" id="formAgendamento">
+            <div class="col">
+            <input type="text" class="oculto" id="idAgenda">
+            </div>
+            <div class="col">
+            <label for="profissional">Profissional</label>
+            <select name="profissional" id="profAgenda"></select>
+            </div>
+            <div class="col">
+            <label for="cliente">Cliente</label>
+            <select name="cliente" id="clienteAgenda"></select>
+            </div>
+            <div class="col">
+            <label for="servico">Serviço</label>
+            <select name="servico" id="servicoAgenda">
+                <option value="null">nenhum</option>
+            </select>
+            </div>
+            <div class="col">
+            <label for="data">Data</label>
+            <input type="text" class="data" name="data" id="data" placeholder="dd/MM/aaaa" maxlength="10">
+            </div>
+            <div class="col">
+            <label for="horario">horário</label>
+            <select name="horario" id="hora"></select>
+            </div>
+            <div class="col">
+            <label for="status">Status</label>
+            <select name="status" id="status">
+                <option value="AGENDADO">agendado</option>
+                <option value="CONCLUIDO">concluido</option>
+                <option value="CANCELADO">cancelado</option>
+            </select>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <button type="submit" class="btn btn-secondary btn-sm">Salvar</button>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn btn-secondary btn-sm cancela">Cancelar</button>
+                </div>
+            </div>
+            <div class="col"></div>
+        </form>
+        <div class="row hTable" id="hProfissionais">
+            <div class="col-1"></div>
+            <div class="col">
+            <h3>Profisionais</h3>
+            </div>
+            <div class="col-2">
+            <button type="button" class="btn btn-secondary" id="adicionarProfissional">Adicionar</button>
+            </div>
+            <div class="col-1"></div>
+        </div>
+        <div class="row table-responsive-md mb-3">
+            <table class="table table-striped">
+                <thead>
+                    <th scope="col">nome</th>
+                    <th scope="col">contato</th>
+                    <th scope="col">cargo</th>
+                    <th scope="col">horário</th>
+                    <th scope="col">ações</th>
+                </thead>
+                <tbody id="bProfissionais">
+                </tbody>
+            </table>
+        </div>
+        <form class="row mb-3 oculto" id="formProfissional">
+            <div class="col">
+                <input type="text" class="oculto" id="idProfissional">
+            </div>
+            <div class="col">
+                <label for="nomeProf">Nome</label>
+                <input type="text" name="nomeProf" id="nomeProf">
+                <label for="cargoProf">Cargo</label>
+                <input type="text" name="cargoProf" id="cargoProf">
+            </div>
+            <div class="col">
+                <label for="emailProf">Contato</label>
+                <input type="email" name="emailProf" id="emailProf" placeholder="email@email.com">
+                <input type="text" class="telefone" name="telProf" id="telProf" placeholder="(xx)xxxxx-xxxx" maxlength="15">
+            </div>
+            <div class="col">
+                <label for="inicioProf">Expediente</label>
+                <input type="text" class="hora" name="inicioProf" id="inicioProf" placeholder="inicio" maxlength="5">
+                <input type="text" class="hora" name="pausaProf" id="pausaProf" placeholder="pausa" maxlength="5">
+                <input type="text" class="hora" name="fimProf" id="fimProf" placeholder="fim" maxlength="5">
+            </div>
+            <div class="col login oculto" id="usuarioProf">
+                <label for="loginProf">Login</label>
+                <input type="text" id="loginProf" placeholder="Login">
+                <input type="password" id="senhaProf" placeholder="senha">
+            </div>
+            <div class="col botoes">
+                <div class="row mt-1">
+                    <button type="submit" class="btn btn-secondary btn-sm">Salvar</button>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn btn-secondary btn-sm cancela">Cancelar</button>
+                </div>
+            </div>
+            <div class="col"></div>
+        </form>
+        <div class="row hTable" id="hClientes">
+            <div class="col-1"></div>
+            <div class="col">
+            <h3>Clientes</h3>
+            </div>
+            <div class="col-2">                
+            <button type="button" class="btn btn-secondary" id="adicionarCliente">Adicionar</button>
+            </div>
+            <div class="col-1"></div>
+        </div>
+        <div class="row table-responsive-md mb-3">
+            <table class="table table-striped">
+                <thead>
+                    <th scope="col">nome</th>
+                    <th scope="col">contato</th>
+                    <th scope="col">ações</th>
+                </thead>
+                <tbody id="bClientes">
+                    
+                </tbody>
+            </table>
+        </div>
+        <form class="row mb-3 oculto" id="formClientes">
+            <div class="col">
+                <input type="text" class="oculto" id="idCliente">
+            </div>
+            <div class="col">
+                <label for="nomeCliente">Nome</label>
+                <input type="text" name="nomeCliente" id="nomeCliente">
+            </div>
+            <div class="col">
+                <label for="emailCliente">Email</label>
+                <input type="email" name="emailCliente" id="emailCliente">
+            </div>
+            <div class="col">
+                <label for="telCliente">Telefone</label>
+                <input type="text" class="telefone" name="telCliente" id="telCliente" placeholder="(xx)xxxxx-xxxx" maxlength="15">
+            </div>
+            <div class="col login oculto" id="usuarioCliente">
+                <label for="loginCliente">Login</label>
+                <input type="text" id="loginCliente" placeholder="Login">
+                <input type="password" id="senhaCliente" placeholder="senha">
+            </div>
+            <div class="col">
+                <div class="row">
+                    <button type="submit" class="btn btn-secondary btn-sm">Salvar</button>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn btn-secondary btn-sm cancela">Cancelar</button>
+                </div>
+            </div>
+            <div class="col"></div>
+        </form>
+        <div class="row hTable" id="hServicos">
+            <div class="col-1"></div>
+            <div class="col">
+                <h3>Serviços</h3>
+            </div>
+            <div class="col-2">
+                <button type="button" class="btn btn-secondary" id="adicionarServico">Adicionar</button>
+            </div>
+            <div class="col-1"></div>
+        </div>
+        <div class="row table-responsive-md mb-3">
+            <table class="table table-striped">
+                <thead>
+                    <th scope="col">nome</th>
+                    <th scope="col" class="d-none d-md-table-cell">descrição</th>
+                    <th scope="col">valor</th>
+                    <th scope="col">ações</th>
+                </thead>
+                <tbody id="bServicos">
+                    
+                </tbody>
+            </table>
+        </div>
+        <form class="row mb-3 oculto" id="formServico">
+            <div class="col">
+                <input type="text" class="oculto" id="idServico">
+            </div>
+            <div class="col">
+                <label for="nomeServico">Nome</label>
+                <input type="text" name="nomeServico" id="nomeServico">
+            </div>
+            <div class="col">
+                <label for="descricaoServico">Descrição</label>
+                <textarea type="text" name="descricaoServico" id="descricaoServico"></textarea>
+            </div>
+            <div class="col">
+                <label for="valServico">Valor</label>
+                <input type="text" class="valor" name="valServico" id="valServico" minlength="6">
+            </div>
+            <div class="col">
+                <div class="row">
+                    <button type="submit" class="btn btn-secondary btn-sm">Salvar</button>
+                </div>
+                <div class="row">
+                    <button type="button" class="btn btn-secondary btn-sm cancela">Cancelar</button>
+                </div>
+            </div>
+            <div class="col"></div>
+        </form>
+    </div>
+</main>
+<footer>
+    <div id="footerLogo">
+        <img src="imagens/sharp-co-barbershop-branca.svg" alt="logo">
+    </div>
+    <div id="localidade">
+        <img src="imagens/mapa.png" alt="Localidade">
+    </div>
+    <div id="footerContatos">
+        <h4>Contatos:</h4>
+        <div>
+        <p>(99) 99999-9999</p>
+        <p>sharp@barber.com</p>
+        </div>
+        <div>
+        <img src="imagens/icons/icons8-whatsapp-50.png" alt="wpp">
+        <img src="imagens/icons/twitterx.png" alt="twitter">
+        <img src="imagens/icons/facebook.png" alt="face">
+        <img src="imagens/icons/instagram.png" alt="insta">
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="JavaScript/gestaoScript.js"></script>
+</html>

@@ -1,0 +1,78 @@
+.oculto{
+    display: none;
+}
+form{
+    & input{
+        color: black;
+    }
+    & select{
+        color: black;
+        & option{
+            color: black;
+        }
+    }
+    & textarea{
+        color: black;
+    }
+    & .botoes{
+        margin: 25px 0;
+    }
+    
+}
+#modalUsuario .modal-content {
+    color: black !important;
+    background-color: white !important;
+}
+
+#modalUsuario .modal-header,
+#modalUsuario .modal-body,
+#modalUsuario .modal-footer {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+.table-responsive-md{
+    width: 100%;
+    overflow-x: auto;
+    height: 10rem;
+    & .table{
+        margin: 0 10%;
+        width: 80%;
+    }
+}
+.htable{
+    display: flex;
+    flex-direction: row;
+    gap: 8rem;
+    & div{
+        width: 50px;
+    }
+}
+main{
+    height: 75rem;
+    & #hAgendamentos{
+        scroll-margin-top: 90px;
+    }
+    & #hProfissionais{
+        scroll-margin-top: 90px;
+    }
+    & #hClientes{
+        scroll-margin-top: 90px;
+    }
+    & #hServicos{
+        scroll-margin-top: 90px;
+    }
+}
+.card{
+    background-color: #ef6817;
+}
+@media (max-width:750px){
+    .table-responsive-md{
+        width: 100%;
+        & .table{
+            margin: 0;
+            width: 100%;
+        }
+    }
+    
+}
