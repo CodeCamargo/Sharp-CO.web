@@ -45,6 +45,15 @@ public class ServicesAgendamento {
             return lista;
         }
     }
+    public void deletaAgendamentosPassados(){
+        List<AgendamentoEntity> list = repoAgenda.findAll();
+        LocalDate hoje = LocalDate.now();
+        list.forEach(agendamento-> { 
+            if(agendamento.getData().isBefore(hoje)){
+                deleta(agendamento.getId());
+            }
+        });
+    }
     public AgendamentoEntity localizaId(Integer id){
         return repoAgenda.findById(id).orElseThrow(()-> new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
